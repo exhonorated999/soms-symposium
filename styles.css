@@ -485,16 +485,51 @@ ul { list-style: none; }
 .tool {
   border: 1px solid var(--line-2); border-radius: var(--radius);
   padding: 18px 20px; background: rgba(5,7,13,0.5);
+  display: flex; flex-direction: column; height: 100%;
 }
 .tool--wide { grid-column: auto; }
 .tool__name {
   display: block; font-family: var(--font-disp); font-weight: 600;
   font-size: 1.2rem; letter-spacing: 0.05em; color: var(--cyan-bri);
-  text-transform: uppercase;
+  text-transform: uppercase; width: fit-content;
+  text-underline-offset: 3px;
+  transition: color 0.2s var(--ease);
+}
+a.tool__name:hover { color: var(--ink); text-decoration: underline; }
+a.tool__name:focus-visible {
+  outline: 2px solid var(--cyan-bri); outline-offset: 3px; border-radius: 2px;
+}
+.tool__ext {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 .tool__desc { display: block; font-size: 0.72rem; color: var(--ink-mute); margin-top: 4px; }
-.tool__copy { margin-top: 12px; font-size: 0.92rem; line-height: 1.6; color: var(--ink-dim); }
+.tool__copy { margin-top: 12px; font-size: 0.92rem; line-height: 1.6; color: var(--ink-dim); flex: 1 0 auto; }
 .tool__copy strong { color: var(--cyan-bri); font-weight: 600; }
+.tool__more {
+  align-self: flex-start; margin-top: 16px;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--cyan-bri);
+  border: 1px solid var(--cyan-deep); background: rgba(53, 201, 245, 0.08);
+  padding: 7px 12px; border-radius: var(--radius);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.tool__more::after { content: "\2192"; font-size: 0.9em; }
+.tool__more:hover {
+  border-color: var(--cyan); box-shadow: var(--glow-cyan); transform: translateY(-1px);
+}
+.tool__more:focus-visible {
+  outline: 2px solid var(--cyan-bri); outline-offset: 3px;
+}
+.tool__more--amber {
+  color: var(--amber-bri); border-color: rgba(255, 140, 26, 0.5);
+  background: rgba(255, 140, 26, 0.08);
+}
+.tool__more--amber:hover {
+  border-color: var(--amber); box-shadow: var(--glow-amber); color: var(--amber-bri);
+}
+.tool__more--amber:focus-visible { outline-color: var(--amber-bri); }
 .tool__badge {
   display: inline-block; font-size: 0.62rem; letter-spacing: 0.12em;
   text-transform: uppercase; padding: 5px 10px; border-radius: 40px;
