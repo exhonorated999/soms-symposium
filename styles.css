@@ -67,6 +67,20 @@ ul { list-style: none; }
 
 .mono { font-family: var(--font-mono); letter-spacing: 0.04em; }
 
+/* Visually hidden, still read by assistive tech. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* =========================================================
    BACKGROUND LAYERS
    ========================================================= */
@@ -489,6 +503,7 @@ ul { list-style: none; }
 }
 .tool--wide { grid-column: auto; }
 .tool__name {
+  position: relative;
   display: block; font-family: var(--font-disp); font-weight: 600;
   font-size: 1.2rem; letter-spacing: 0.05em; color: var(--cyan-bri);
   text-transform: uppercase; width: fit-content;
@@ -499,14 +514,11 @@ a.tool__name:hover { color: var(--ink); text-decoration: underline; }
 a.tool__name:focus-visible {
   outline: 2px solid var(--cyan-bri); outline-offset: 3px; border-radius: 2px;
 }
-.tool__ext {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-}
 .tool__desc { display: block; font-size: 0.72rem; color: var(--ink-mute); margin-top: 4px; }
 .tool__copy { margin-top: 12px; font-size: 0.92rem; line-height: 1.6; color: var(--ink-dim); flex: 1 0 auto; }
 .tool__copy strong { color: var(--cyan-bri); font-weight: 600; }
 .tool__more {
+  position: relative;
   align-self: flex-start; margin-top: 16px;
   display: inline-flex; align-items: center; gap: 6px;
   font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em;
